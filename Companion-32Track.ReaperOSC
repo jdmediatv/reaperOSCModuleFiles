@@ -1,0 +1,212 @@
+# Companion-32Track.ReaperOSC
+# For Bitfocus Companion module: bitfocus/companion-module-cockos-reaper
+# Based on the reaper-osc.js pattern expected by the Companion module.
+# Main change: DEVICE_TRACK_COUNT is set to 32 so Companion can receive/control tracks 1-32 in one bank.
+#
+# Install:
+#   REAPER > Options > Show REAPER resource path in explorer/finder > OSC
+#   Copy this file into that OSC folder.
+#   REAPER > Preferences > Control/OSC/Web > Add/Edit OSC device
+#   Pattern config: Companion-32Track.ReaperOSC
+#   Device IP: Companion computer IP
+#   Device port: Companion Feedback port, usually 9000
+#   Local listen port: Companion Target port, usually 8000
+#
+# In Companion Reaper module settings also set:
+#   Number of Tracks = 32
+#   Number of FX = 8, unless you need more
+
+DEVICE_TRACK_COUNT 32
+DEVICE_SEND_COUNT 4
+DEVICE_RECEIVE_COUNT 4
+DEVICE_FX_COUNT 8
+DEVICE_FX_PARAM_COUNT 16
+DEVICE_FX_INST_PARAM_COUNT 16
+DEVICE_MARKER_COUNT 0
+DEVICE_REGION_COUNT 0
+
+REAPER_TRACK_FOLLOWS REAPER
+DEVICE_TRACK_FOLLOWS DEVICE
+DEVICE_TRACK_BANK_FOLLOWS DEVICE
+DEVICE_FX_FOLLOWS DEVICE
+DEVICE_EQ INSERT
+DEVICE_ROTARY_CENTER 0
+
+# Transport / time
+TIME f/time s/time/str
+BEAT s/beat/str
+SAMPLES f/samples s/samples/str
+FRAMES s/frames/str
+METRONOME t/click
+REPLACE t/replace
+REPEAT t/repeat
+RECORD t/record
+STOP t/stop
+PLAY t/play
+PAUSE t/pause
+AUTO_REC_ARM t/autorecarm
+SOLO_RESET t/soloreset
+ANY_SOLO b/anysolo
+REWIND b/rewind
+FORWARD b/forward
+
+# Markers / regions
+REWIND_FORWARD_BYMARKER t/bymarker
+REWIND_FORWARD_SETLOOP t/editloop
+GOTO_MARKER i/marker t/marker/@
+GOTO_REGION i/region t/region/@
+SCRUB r/scrub
+
+# Tempo / playrate
+PLAY_RATE n/playrate f/playrate/raw r/playrate/rotary s/playrate/str
+TEMPO n/tempo f/tempo/raw r/tempo/rotary s/tempo/str
+
+# Marker and region feedback
+MARKER_NAME s/marker/@/name
+MARKER_NUMBER s/marker/@/number/str
+MARKER_TIME f/marker/@/time
+REGION_NAME s/region/@/name
+REGION_NUMBER s/region/@/number/str
+REGION_TIME f/region/@/time
+REGION_LENGTH f/region/@/length
+LAST_MARKER_NAME s/lastmarker/name
+LAST_MARKER_NUMBER s/lastmarker/number/str
+LAST_MARKER_TIME f/lastmarker/time
+LAST_REGION_NAME s/lastregion/name
+LAST_REGION_NUMBER s/lastregion/number/str
+LAST_REGION_TIME f/lastregion/time
+LAST_REGION_LENGTH f/lastregion/length
+MARKERID_NAME s/marker_id/@/name
+MARKERID_TIME f/marker_id/@/time
+MARKERID_NUMBER i/marker_id/@/number
+REGIONID_NAME s/region_id/@/name
+REGIONID_TIME f/region_id/@/time
+REGIONID_LENGTH f/region_id/@/length
+REGIONID_NUMBER i/region_id/@/number
+LOOP_START_TIME f/loop/start/time
+LOOP_END_TIME f/loop/end/time
+
+# Master track
+MASTER_VOLUME n/master/volume s/master/volume/str
+MASTER_PAN n/master/pan s/master/pan/str
+MASTER_VU n/master/vu
+MASTER_VU_L n/master/vu/L
+MASTER_VU_R n/master/vu/R
+MASTER_SEND_NAME s/master/send/@/name
+MASTER_SEND_VOLUME n/master/send/@/volume s/master/send/@/volume/str
+MASTER_SEND_PAN n/master/send/@/pan s/master/send/@/pan/str
+
+# Tracks - Companion/reaper-osc.js expects these addresses
+TRACK_NAME s/track/name s/track/@/name
+TRACK_NUMBER s/track/number/str s/track/@/number/str
+TRACK_MUTE b/track/mute b/track/@/mute t/track/mute/toggle t/track/@/mute/toggle
+TRACK_SOLO b/track/solo b/track/@/solo t/track/solo/toggle t/track/@/solo/toggle
+TRACK_REC_ARM b/track/recarm b/track/@/recarm t/track/recarm/toggle t/track/@/recarm/toggle
+TRACK_MONITOR b/track/monitor b/track/@/monitor i/track/monitor i/track/@/monitor
+TRACK_SELECT b/track/select b/track/@/select
+TRACK_VU n/track/vu n/track/@/vu
+TRACK_VU_L n/track/vu/L n/track/@/vu/L
+TRACK_VU_R n/track/vu/R n/track/@/vu/R
+TRACK_VOLUME n/track/volume n/track/@/volume
+TRACK_VOLUME s/track/volume/str s/track/@/volume/str
+TRACK_VOLUME f/track/volume/db f/track/@/volume/db
+TRACK_PAN n/track/pan n/track/@/pan s/track/pan/str s/track/@/pan/str
+TRACK_PAN2 n/track/pan2 n/track/@/pan2 s/track/pan2/str s/track/@/pan2/str
+TRACK_PAN_MODE s/track/panmode s/track/@/panmode
+
+# Track sends / receives
+TRACK_SEND_NAME s/track/send/@/name s/track/@/send/@/name
+TRACK_SEND_VOLUME n/track/send/@/volume n/track/@/send/@/volume
+TRACK_SEND_VOLUME s/track/send/@/volume/str s/track/@/send/@/volume/str
+TRACK_SEND_PAN n/track/send/@/pan n/track/@/send/@/pan
+TRACK_SEND_PAN s/track/send/@/pan/str s/track/@/send/@/pan/str
+TRACK_RECV_NAME s/track/recv/@/name s/track/@/recv/@/name
+TRACK_RECV_VOLUME n/track/recv/@/volume n/track/@/recv/@/volume
+TRACK_RECV_VOLUME s/track/recv/@/volume/str s/track/@/recv/@/volume/str
+TRACK_RECV_PAN n/track/recv/@/pan n/track/@/recv/@/pan
+TRACK_RECV_PAN s/track/recv/@/pan/str s/track/@/recv/@/pan/str
+
+# Automation / touch
+TRACK_AUTO s/track/auto
+TRACK_AUTO_TRIM t/track/autotrim t/track/@/autotrim
+TRACK_AUTO_READ t/track/autoread t/track/@/autoread
+TRACK_AUTO_LATCH t/track/autolatch t/track/@/autolatch
+TRACK_AUTO_TOUCH t/track/autotouch t/track/@/autotouch
+TRACK_AUTO_WRITE t/track/autowrite t/track/@/autowrite
+TRACK_VOLUME_TOUCH b/track/volume/touch b/track/@/volume/touch
+TRACK_PAN_TOUCH b/track/pan/touch b/track/@/pan/touch
+
+# Track FX - required for Companion Track FX actions/feedbacks
+FX_NAME s/fx/name s/fx/@/name s/track/@/fx/@/name
+FX_NUMBER s/fx/number/str s/fx/@/number/str s/track/@/fx/@/number/str
+FX_BYPASS b/fx/bypass b/fx/@/bypass b/track/@/fx/@/bypass
+FX_OPEN_UI b/fx/openui b/fx/@/openui b/track/@/fx/@/openui
+FX_PRESET s/fx/preset s/fx/@/preset s/track/@/fx/@/preset
+FX_PREV_PRESET t/fx/preset- t/fx/@/preset- t/track/@/fx/@/preset-
+FX_NEXT_PRESET t/fx/preset+ t/fx/@/preset+ t/track/@/fx/@/preset+
+FX_PARAM_NAME s/fxparam/@/name s/fx/@/fxparam/@/name
+FX_WETDRY n/fx/wetdry n/fx/@/wetdry n/track/@/fx/@/wetdry
+FX_WETDRY s/fx/wetdry/str s/fx/@/wetdry/str s/track/@/fx/@/wetdry/str
+FX_PARAM_VALUE n/fxparam/@/value n/fx/@/fxparam/@/value n/track/@/fx/@/fxparam/@/value
+FX_PARAM_VALUE s/fxparam/@/value/str s/fx/@/fxparam/@/value/str
+
+# Last touched FX
+LAST_TOUCHED_FX_TRACK_NAME s/fx/last_touched/track/name
+LAST_TOUCHED_FX_TRACK_NUMBER s/fx/last_touched/track/number/str
+LAST_TOUCHED_FX_NAME s/fx/last_touched/name
+LAST_TOUCHED_FX_NUMBER s/fx/last_touched/number/str
+LAST_TOUCHED_FX_PARAM_NAME s/fxparam/last_touched/name
+LAST_TOUCHED_FX_PARAM_VALUE n/fxparam/last_touched/value s/fxparam/last_touched/value/str
+
+# Actions / custom actions
+ACTION i/action s/action/str t/action/@ f/action/@/cc
+ACTION_SOFT f/action/@/cc/soft
+ACTION_RELATIVE f/action/@/cc/relative
+MIDIACTION i/midiaction t/midiaction/@
+MIDILISTACTION i/midilistaction t/midilistaction/@
+
+# Device setup messages
+DEVICE_TRACK_COUNT i/device/track/count t/device/track/count/@
+DEVICE_SEND_COUNT i/device/send/count t/device/send/count/@
+DEVICE_RECEIVE_COUNT i/device/receive/count t/device/receive/count/@
+DEVICE_FX_COUNT i/device/fx/count t/device/fx/count/@
+DEVICE_FX_PARAM_COUNT i/device/fxparam/count t/device/fxparam/count/@
+DEVICE_FX_INST_PARAM_COUNT i/device/fxinstparam/count t/device/fxinstparam/count/@
+DEVICE_MARKER_COUNT i/device/marker/count t/device/marker/count/@
+DEVICE_REGION_COUNT i/device/region/count t/device/region/count/@
+REAPER_TRACK_FOLLOWS s/reaper/track/follows
+REAPER_TRACK_FOLLOWS_REAPER t/reaper/track/follows/reaper
+REAPER_TRACK_FOLLOWS_DEVICE t/reaper/track/follows/device
+DEVICE_TRACK_FOLLOWS s/device/track/follows
+DEVICE_TRACK_FOLLOWS_DEVICE t/device/track/follows/device
+DEVICE_TRACK_FOLLOWS_LAST_TOUCHED t/device/track/follows/last_touched
+DEVICE_TRACK_BANK_FOLLOWS s/device/track/bank/follows
+DEVICE_TRACK_BANK_FOLLOWS_DEVICE t/device/track/bank/follows/device
+DEVICE_TRACK_BANK_FOLLOWS_MIXER t/device/track/bank/follows/mixer
+DEVICE_FX_FOLLOWS s/device/fx/follows
+DEVICE_FX_FOLLOWS_DEVICE t/device/fx/follows/device
+DEVICE_FX_FOLLOWS_LAST_TOUCHED t/device/fx/follows/last_touched
+DEVICE_FX_FOLLOWS_FOCUSED t/device/fx/follows/focused
+DEVICE_TRACK_SELECT i/device/track/select t/device/track/select/@
+DEVICE_PREV_TRACK t/device/track/-
+DEVICE_NEXT_TRACK t/device/track/+
+DEVICE_TRACK_BANK_SELECT i/device/track/bank/select t/device/track/bank/select/@
+DEVICE_PREV_TRACK_BANK t/device/track/bank/-
+DEVICE_NEXT_TRACK_BANK t/device/track/bank/+
+DEVICE_FX_SELECT i/device/fx/select t/device/fx/select/@
+DEVICE_PREV_FX t/device/fx/-
+DEVICE_NEXT_FX t/device/fx/+
+DEVICE_FX_PARAM_BANK_SELECT i/device/fxparam/bank/select t/device/fxparam/bank/select/@
+DEVICE_FX_PARAM_BANK_SELECT s/device/fxparam/bank/str
+DEVICE_PREV_FX_PARAM_BANK t/device/fxparam/bank/-
+DEVICE_NEXT_FX_PARAM_BANK t/device/fxparam/bank/+
+DEVICE_FX_INST_PARAM_BANK_SELECT i/device/fxinstparam/bank/select t/device/fxinstparam/bank/select/@
+DEVICE_FX_INST_PARAM_BANK_SELECT s/device/fxinstparam/bank/str
+DEVICE_PREV_FX_INST_PARAM_BANK t/device/fxinstparam/bank/-
+DEVICE_NEXT_FX_INST_PARAM_BANK t/device/fxinstparam/bank/+
+DEVICE_MARKER_BANK_SELECT i/device/marker/bank/select t/device/marker/bank/select/@
+DEVICE_PREV_MARKER_BANK t/device/marker/bank/-
+DEVICE_NEXT_MARKER_BANK t/device/marker/bank/+
+DEVICE_REGION_BANK_SELECT i/device/region/bank/select t/device/region/bank/select/@
+DEVICE_PREV_REGION_BANK t/device/region/bank/-
+DEVICE_NEXT_REGION_BANK t/device/region/bank/+
